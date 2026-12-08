@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://nvhieu.vercel.app";
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://nvhieu.id.vn";
 
   const routes = [
     { path: "", priority: 1.0, changeFrequency: "monthly" as const },

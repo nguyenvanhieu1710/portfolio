@@ -5,6 +5,7 @@ import hero from './hero';
 import skills from './skills';
 import projects from './projects';
 import achievements from './achievements';
+import home from './home';
 
 export default {
   common,
@@ -14,4 +15,5 @@ export default {
   skills,
   projects,
   achievements,
+  home,
 } as const;

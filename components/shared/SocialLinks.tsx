@@ -33,7 +33,9 @@ export default function SocialLinks() {
         <Link
           key={i}
           href={s.url}
-          target="_blank"
+          target={s.url.startsWith("http") ? "_blank" : undefined}
+          rel={s.url.startsWith("http") ? "noopener noreferrer" : undefined}
+          aria-label={s.name}
           className="relative p-3 rounded-full border border-gray-200 dark:border-gray-700 hover:border-indigo-500 dark:hover:border-indigo-400 transition group"
         >
           <motion.div

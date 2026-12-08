@@ -10,7 +10,8 @@ interface Particle {
   alpha: number;
 }
 
-const PARTICLE_COUNT = 60;
+const DESKTOP_PARTICLE_COUNT = 60;
+const MOBILE_PARTICLE_COUNT = 24;
 const MAX_DIST = 120; // khoảng cách tối đa để vẽ line
 const MOUSE_REPEL = 100; // bán kính đẩy chuột
 
@@ -26,6 +27,14 @@ export default function ParticleBackground() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const isMobile = window.matchMedia("(max-width: 640px)").matches;
+    const particleCount = isMobile
+      ? MOBILE_PARTICLE_COUNT
+      : DESKTOP_PARTICLE_COUNT;
+
     const resize = () => {
       canvas.width = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
@@ -34,7 +43,7 @@ export default function ParticleBackground() {
     window.addEventListener("resize", resize);
 
     // Khởi tạo particles
-    particles.current = Array.from({ length: PARTICLE_COUNT }, () => ({
+    particles.current = Array.from({ length: particleCount }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       vx: (Math.random() - 0.5) * 0.5,
@@ -53,7 +62,7 @@ export default function ParticleBackground() {
     canvas.addEventListener("mousemove", handleMouseMove);
     canvas.addEventListener("mouseleave", handleMouseLeave);
 
-    const draw = () => {
+    const drawFrame = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const isDark = document.documentElement.classList.contains("dark");
@@ -117,11 +126,16 @@ export default function ParticleBackground() {
           }
         }
       }
-
-      rafRef.current = requestAnimationFrame(draw);
     };
 
-    draw();
+    const animate = () => {
+      drawFrame();
+      if (!prefersReducedMotion) {
+        rafRef.current = requestAnimationFrame(animate);
+      }
+    };
+
+    animate();
 
     return () => {
       cancelAnimationFrame(rafRef.current);
@@ -134,6 +148,7 @@ export default function ParticleBackground() {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="absolute inset-0 w-full h-full pointer-events-none"
       style={{ pointerEvents: "auto" }}
     />

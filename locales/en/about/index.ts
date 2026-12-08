@@ -2,20 +2,33 @@ const about = {
   title: "About Me",
   intro: "I'm ",
   description:
-    "Freshly graduated, but not new to shipping code. I build fullstack web apps, care about clean UI, and always look for ways to make things run better.",
+    "I'm a full-stack developer with production experience in healthcare platforms and AI products. I build features end to end across Next.js, NestJS, PostgreSQL, Redis, and real-time systems.",
   highlight1: "",
   highlight2: "",
   highlight3: "",
   description2: "",
+  what_i_do_title: "What I do",
+  what_i_do_description: "Where I add the most value on a product team.",
+  what_1_title: "Full-stack product engineering",
+  what_1_desc:
+    "Ship features end to end — Next.js admin interfaces, NestJS APIs, database schemas, and production-ready code.",
+  what_2_title: "Healthcare & AI integration",
+  what_2_desc:
+    "Build patient and staff workflows, clinical alerts, RBAC, and integrations with AI services.",
+  what_3_title: "Data connectors & migration",
+  what_3_desc:
+    "Ingest, normalize, quarantine, and migrate data from other systems without losing traceability.",
   skills_title: "My Skills",
   skills_description: "Technologies I work with",
   experience_title: "Experience",
   experience_present: "Present",
-  info_title: "Personal Info",
+  experience_current: "Current",
+  info_title: "Details",
+  info_role: "Full-stack Developer @ AI Academy",
   info_phone: "0984 605 263",
   info_dob: "Oct 17, 2004",
   info_email: "hieunv.dev.work@gmail.com",
-  info_website: "https://nvhieu.vercel.app",
+  info_website: "https://nvhieu.id.vn",
   info_location: "My Hao, Hung Yen",
   education_title: "Education",
   education_school: "Hung Yen University of Technology and Education",
@@ -28,6 +41,7 @@ const about = {
       title: "Full-stack Developer",
       place: "AI Academy Joint Stock Company · Hung Yen",
       type: "work" as const,
+      current: true,
       description:
         "Building the Next.js admin frontend and NestJS/Prisma/PostgreSQL/Redis backend for SETA Longevity. Connecting, normalizing, and migrating patient and medical-staff data from other healthcare facilities.",
     },
@@ -45,7 +59,7 @@ const about = {
       place: "Hung Yen University of Technology and Education",
       type: "education" as const,
       description:
-        "Graduated in Software Engineering with a 3.3 / 4.0 GPA. Focused on fullstack development, UI/UX design, and system architecture.",
+        "Graduated in Software Engineering with a 3.3 / 4.0 GPA. Focused on full-stack development, UI/UX design, and system architecture.",
     },
   ],
 } as const;

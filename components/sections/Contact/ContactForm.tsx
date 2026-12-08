@@ -41,87 +41,110 @@ export default function ContactForm() {
     <motion.form
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="max-w-md mx-auto bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-sm p-6 space-y-4"
+      className="w-full space-y-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
       onSubmit={handleSubmit}
+      aria-busy={status === "loading"}
     >
       <div>
-        <label className="block text-sm font-medium mb-1">
+        <label
+          htmlFor="contact-name"
+          className="mb-1 block text-sm font-medium text-gray-800 dark:text-gray-200"
+        >
           {t("contact", "form_name")}
         </label>
         <input
+          id="contact-name"
+          name="name"
           type="text"
           required
+          autoComplete="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none transition"
+          className="w-full rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 outline-none transition focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-800"
           placeholder={t("contact", "form_name")}
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1">
+        <label
+          htmlFor="contact-email"
+          className="mb-1 block text-sm font-medium text-gray-800 dark:text-gray-200"
+        >
           {t("contact", "form_email")}
         </label>
         <input
+          id="contact-email"
+          name="email"
           type="email"
           required
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none transition"
+          className="w-full rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 outline-none transition focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-800"
           placeholder={t("contact", "form_email")}
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1">
+        <label
+          htmlFor="contact-message"
+          className="mb-1 block text-sm font-medium text-gray-800 dark:text-gray-200"
+        >
           {t("contact", "form_message")}
         </label>
         <textarea
+          id="contact-message"
+          name="message"
           rows={4}
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none resize-none transition"
+          className="w-full resize-none rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 outline-none transition focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-800"
           placeholder={t("contact", "form_message")}
         />
       </div>
 
       {/* Status feedback */}
-      <AnimatePresence mode="wait">
-        {status === "success" && (
-          <motion.div
-            key="success"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="flex items-center gap-2 text-sm text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg px-3 py-2"
-          >
-            <CheckCircle size={16} />
-            {t("contact", "form_success")}
-          </motion.div>
-        )}
-        {status === "error" && (
-          <motion.div
-            key="error"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="flex items-center gap-2 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg px-3 py-2"
-          >
-            <XCircle size={16} />
-            {t("contact", "form_error")}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div aria-live="polite">
+        <AnimatePresence mode="wait">
+          {status === "success" && (
+            <motion.div
+              key="success"
+              role="status"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-600 dark:border-green-800 dark:bg-green-900/20 dark:text-green-400"
+            >
+              <CheckCircle size={16} />
+              {t("contact", "form_success")}
+            </motion.div>
+          )}
+          {status === "error" && (
+            <motion.div
+              key="error"
+              role="alert"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400"
+            >
+              <XCircle size={16} />
+              {t("contact", "form_error")}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       <motion.button
         type="submit"
         disabled={status === "loading"}
-        whileHover={{ scale: status === "loading" ? 1 : 1.05 }}
+        whileHover={{ scale: status === "loading" ? 1 : 1.02 }}
         whileTap={{ scale: status === "loading" ? 1 : 0.98 }}
         transition={{ type: "spring", stiffness: 300, damping: 15 }}
-        className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-lg font-semibold shadow-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
+        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 py-2.5 font-semibold text-white shadow-md transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "loading" ? (
           <>

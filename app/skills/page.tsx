@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import SkillGrid from "@/components/sections/Skills/SkillGrid";
 
 export const metadata: Metadata = {
-  title: "Skills",
+  title: "Skills — Full-stack Developer",
   description:
-    "Explore the technical skills and tools of Nguyen Van Hieu — React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, Docker, AWS, and more.",
+    "Core stack and tools used by Nguyen Van Hieu — TypeScript, React, Next.js, NestJS, PostgreSQL, Prisma, Redis, Docker, and more.",
   keywords: [
     "skills",
     "React",
@@ -13,17 +13,23 @@ export const metadata: Metadata = {
     "Node.js",
     "NestJS",
     "PostgreSQL",
+    "Prisma",
+    "Redis",
     "Docker",
-    "AWS",
-    "fullstack developer",
+    "full-stack developer",
   ],
   openGraph: {
-    title: "Skills | Nguyen Van Hieu",
+    title: "Skills — Full-stack Developer | Nguyen Van Hieu",
     description:
-      "Explore the technical skills and tools of Nguyen Van Hieu — React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, Docker, AWS, and more.",
+      "Core stack and tools used by Nguyen Van Hieu — TypeScript, React, Next.js, NestJS, PostgreSQL, Prisma, Redis, Docker, and more.",
     url: "/skills",
     images: [
-      { url: "/avatar.jpg", width: 400, height: 400, alt: "Nguyen Van Hieu" },
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Nguyen Van Hieu — Full-stack Developer",
+      },
     ],
   },
   alternates: {
@@ -33,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function SkillsPage() {
   return (
-    <main className="bg-gradient-to-b from-white via-indigo-50/20 to-white dark:from-gray-950 dark:via-gray-900/50 dark:to-gray-950 min-h-screen">
+    <main className="min-h-screen bg-gradient-to-b from-white via-indigo-50/20 to-white dark:from-gray-950 dark:via-gray-900/50 dark:to-gray-950">
       <SkillGrid />
     </main>
   );

@@ -1,11 +1,12 @@
 const achievements = {
-  title: "Thành Tựu Của Tôi",
-  categories_all: "Tất Cả",
-  categories_honor: "Danh Hiệu",
-  categories_award: "Giải Thưởng",
-  categories_certificate: "Chứng Chỉ",
-  categories_personal: "Cá Nhân",
-  categories_career: "Sự Nghiệp",
+  title: "Thành tựu của tôi",
+  subtitle: "Danh hiệu học thuật, chứng chỉ và các mốc sự nghiệp.",
+  categories_all: "Tất cả",
+  categories_honor: "Danh hiệu",
+  categories_award: "Giải thưởng",
+  categories_certificate: "Chứng chỉ",
+  categories_personal: "Cá nhân",
+  categories_career: "Sự nghiệp",
 } as const;
 
 export default achievements;

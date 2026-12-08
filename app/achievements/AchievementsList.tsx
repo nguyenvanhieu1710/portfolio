@@ -2,19 +2,20 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  Award,
+  Briefcase,
+  Code2,
+  Database,
+  FileCode,
+  Star,
+  type LucideIcon,
+} from "lucide-react";
 import { achievements } from "@/data/achievements";
-import * as LucideIcons from "lucide-react";
 import { Separator } from "@radix-ui/react-separator";
 import { useLang } from "@/contexts/language/LanguageContext";
 
-const categoryKeys = [
-  "all",
-  "honor",
-  "award",
-  "certificate",
-  "career",
-  "personal",
-];
+const categoryKeys = ["all", "honor", "career", "certificate"] as const;
 
 const categoryColors: Record<string, string> = {
   honor:
@@ -28,18 +29,24 @@ const categoryColors: Record<string, string> = {
   personal: "bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300",
 };
 
+const iconMap: Record<string, LucideIcon> = {
+  star: Star,
+  briefcase: Briefcase,
+  "file-code": FileCode,
+  database: Database,
+  "code-2": Code2,
+};
+
 export default function AchievementsList() {
-  const { t } = useLang();
-  const [selected, setSelected] = useState("all");
+  const { t, lang } = useLang();
+  const [selected, setSelected] = useState<string>("all");
   const timelineRef = useRef<HTMLDivElement>(null);
 
-  // Track scroll progress chỉ trong timeline container
   const { scrollYProgress } = useScroll({
     target: timelineRef,
     offset: ["start 80%", "end 80%"],
   });
 
-  // Spring cho mượt hơn
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 80,
     damping: 20,
@@ -48,109 +55,130 @@ export default function AchievementsList() {
 
   const lineHeight = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
 
+  const categoryLabels: Record<string, string> = {
+    all: t("achievements", "categories_all"),
+    honor: t("achievements", "categories_honor"),
+    career: t("achievements", "categories_career"),
+    certificate: t("achievements", "categories_certificate"),
+  };
+
   const filtered =
     selected === "all"
       ? achievements
-      : achievements.filter((a) => a.category.toLowerCase() === selected);
+      : achievements.filter(
+          (achievement) =>
+            achievement.category.toLowerCase() === selected
+        );
 
   return (
-    <div className="mx-auto max-w-3xl py-16 px-6">
+    <div className="mx-auto max-w-3xl px-6 py-16">
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-3xl font-bold mb-10 text-center"
+        className="text-center text-3xl font-bold tracking-tight"
       >
         {t("achievements", "title")}
       </motion.h1>
+
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+        className="mx-auto mt-3 max-w-xl text-center text-sm text-gray-600 dark:text-gray-400"
+      >
+        {t("achievements", "subtitle")}
+      </motion.p>
 
       {/* Filter */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        className="flex flex-wrap justify-center gap-3 mb-12"
+        transition={{ duration: 0.5, delay: 0.15 }}
+        className="mb-12 mt-8 flex flex-wrap justify-center gap-3"
       >
         {categoryKeys.map((key) => (
           <button
             key={key}
             onClick={() => setSelected(key)}
-            className={`px-3 py-1 rounded-full border transition-all cursor-pointer ${
+            aria-pressed={selected === key}
+            className={`cursor-pointer rounded-full border px-3 py-1 text-sm transition-all ${
               selected === key
-                ? "bg-indigo-600 text-white border-indigo-600"
-                : "border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800"
+                ? "border-indigo-600 bg-indigo-600 text-white"
+                : "border-gray-300 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
             }`}
           >
-            {t("achievements", `categories_${key}`)}
+            {categoryLabels[key]}
           </button>
         ))}
       </motion.div>
 
       {/* Timeline */}
       <div ref={timelineRef} className="relative">
-        {/* Track line (background) */}
-        <div className="absolute left-[11px] top-0 bottom-0 w-[2px] bg-gray-200 dark:bg-gray-800 rounded-full" />
+        <div className="absolute bottom-0 left-[11px] top-0 w-[2px] rounded-full bg-gray-200 dark:bg-gray-800" />
 
-        {/* Animated fill line */}
         <motion.div
-          className="absolute left-[11px] top-0 w-[2px] bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full origin-top"
+          className="absolute left-[11px] top-0 w-[2px] origin-top rounded-full bg-gradient-to-b from-indigo-500 to-purple-500"
           style={{ height: lineHeight }}
         />
 
         <div className="space-y-8">
-          {filtered.map((item, idx) => {
-            const Icon = (LucideIcons as any)[item.icon] || LucideIcons.Award;
+          {filtered.map((item, index) => {
+            const Icon = iconMap[item.icon] ?? Award;
+            const displayTitle = lang === "vi" ? item.titleVi : item.title;
+            const displayDescription =
+              lang === "vi" ? item.descriptionVi : item.description;
+            const categoryLabel =
+              categoryLabels[item.category.toLowerCase()] ?? item.category;
 
             return (
               <motion.div
-                key={`${item.title}-${idx}`}
+                key={`${item.title}-${index}`}
                 initial={{ opacity: 0, x: -24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{
                   duration: 0.45,
-                  delay: idx * 0.06,
+                  delay: index * 0.06,
                   ease: [0.25, 0.46, 0.45, 0.94],
                 }}
                 className="relative flex gap-5 pl-8"
               >
-                {/* Dot on timeline */}
                 <motion.div
                   initial={{ scale: 0 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true }}
                   transition={{
                     duration: 0.3,
-                    delay: idx * 0.06 + 0.1,
+                    delay: index * 0.06 + 0.1,
                     type: "spring",
                     stiffness: 300,
                   }}
-                  className="absolute left-0 top-4 flex items-center justify-center w-6 h-6 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-gray-950 shadow-md z-10 flex-shrink-0"
+                  className="absolute left-0 top-4 z-10 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-indigo-500 shadow-md ring-4 ring-white dark:ring-gray-950"
                 >
-                  <Icon className="w-3 h-3 text-white" />
+                  <Icon className="h-3 w-3 text-white" />
                 </motion.div>
 
-                {/* Card */}
-                <div className="flex-1 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm hover:shadow-indigo-500/10 hover:border-indigo-200 dark:hover:border-indigo-800 transition-all">
-                  <div className="flex items-start justify-between gap-2 mb-1">
-                    <h3 className="text-base font-semibold leading-snug text-gray-900 dark:text-gray-100">
-                      {item.title}
-                    </h3>
-                    <span className="text-xs text-gray-400 whitespace-nowrap mt-0.5">
+                <div className="flex-1 rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-indigo-200 hover:shadow-indigo-500/10 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-indigo-800">
+                  <div className="mb-1 flex items-start justify-between gap-2">
+                    <h2 className="text-base font-semibold leading-snug text-gray-900 dark:text-gray-100">
+                      {displayTitle}
+                    </h2>
+                    <span className="mt-0.5 whitespace-nowrap text-xs text-gray-400">
                       {item.year}
                     </span>
                   </div>
-                  <Separator className="my-2 bg-gray-100 dark:bg-gray-800 h-px" />
-                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-                    {item.description}
+                  <Separator className="my-2 h-px bg-gray-100 dark:bg-gray-800" />
+                  <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                    {displayDescription}
                   </p>
                   <span
-                    className={`inline-block text-xs px-2.5 py-1 rounded-full mt-3 font-medium ${
+                    className={`mt-3 inline-block rounded-full px-2.5 py-1 text-xs font-medium ${
                       categoryColors[item.category.toLowerCase()] ??
                       "bg-indigo-100 text-indigo-700"
                     }`}
                   >
-                    {item.category}
+                    {categoryLabel}
                   </span>
                 </div>
               </motion.div>

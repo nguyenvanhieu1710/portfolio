@@ -8,7 +8,7 @@
 
 A modern, responsive portfolio website built with Next.js, TypeScript, and Tailwind CSS. This project showcases my professional journey, technical skills, and project portfolio with a focus on performance, accessibility, and user experience.
 
-🌐 **Live**: [nvhieu.vercel.app](https://nvhieu.vercel.app)
+🌐 **Live**: [nvhieu.id.vn](https://nvhieu.id.vn)
 
 ## ✨ Key Features
 
@@ -97,17 +97,20 @@ A modern, responsive portfolio website built with Next.js, TypeScript, and Tailw
 │   ├── about/                   # About page with experience timeline
 │   ├── achievements/            # Professional achievements
 │   ├── contact/                 # Contact form and social links
+│   ├── cv/                      # Printable CV / resume page
 │   ├── projects/                # Project showcase
 │   ├── skills/                  # Technical skills and expertise
 │   ├── robots.ts                # SEO robots config
 │   └── sitemap.ts               # SEO sitemap
 │
 ├── components/
-│   ├── layout/                  # Layout components (Navbar, etc.)
+│   ├── layout/                  # Layout components (Navbar, Footer)
 │   └── sections/                # Page sections
 │       ├── About/
 │       ├── Contact/
+│       ├── Cv/
 │       ├── Hero/
+│       ├── Home/
 │       ├── Projects/
 │       └── Skills/
 │
@@ -125,7 +128,9 @@ A modern, responsive portfolio website built with Next.js, TypeScript, and Tailw
 │   └── vi/                      # Vietnamese translations
 │
 └── public/                      # Static assets
-    └── avatar.jpg
+    ├── avatar.webp
+    ├── og-image.png
+    └── Nguyen-Van-Hieu-CV.pdf
 ```
 
 ## 🌍 Internationalization
@@ -153,8 +158,8 @@ To add a new language:
 - **Email**: hieunv.dev.work@gmail.com
 - **LinkedIn**: [Nguyen Van Hieu](https://linkedin.com/in/nguyen-van-hieu-5bb863313)
 - **GitHub**: [nguyenvanhieu1710](https://github.com/nguyenvanhieu1710)
-- **Portfolio**: [nvhieu.vercel.app](https://nvhieu.vercel.app)
+- **Portfolio**: [nvhieu.id.vn](https://nvhieu.id.vn)
 
 ---
 
-Built with ❤️ by [Nguyen Van Hieu](https://nvhieu.vercel.app)
+Built with ❤️ by [Nguyen Van Hieu](https://nvhieu.id.vn)

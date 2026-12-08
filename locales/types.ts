@@ -6,21 +6,12 @@ export type CommonTranslations = {
   projects: string;
   achievements: string;
   contact: string;
-};
-
-// Authentication related translations
-export type AuthTranslations = {
-  login: string;
-  register: string;
-  logout: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-  forgotPassword: string;
-  dontHaveAccount: string;
-  alreadyHaveAccount: string;
-  signInWith: string;
-  or: string;
+  resume: string;
+  navigation: string;
+  skip_to_content: string;
+  footer_tagline: string;
+  footer_rights: string;
+  built_with: string;
 };
 
 // Contact page translations
@@ -35,6 +26,16 @@ export type ContactTranslations = {
   form_success: string;
   form_error: string;
   socialMedia: string;
+  info_title: string;
+  info_description: string;
+  email_label: string;
+  location_label: string;
+  location_value: string;
+  response_label: string;
+  response_value: string;
+  copy_email: string;
+  copied: string;
+  direct_title: string;
 };
 
 // Experience item type
@@ -43,6 +44,7 @@ export type ExperienceItem = Readonly<{
   title: string;
   place: string;
   type: "work" | "education";
+  current?: boolean;
   description: string;
 }>;
 
@@ -55,12 +57,22 @@ export type AboutTranslations = {
   highlight2: string;
   highlight3: string;
   description2: string;
+  what_i_do_title: string;
+  what_i_do_description: string;
+  what_1_title: string;
+  what_1_desc: string;
+  what_2_title: string;
+  what_2_desc: string;
+  what_3_title: string;
+  what_3_desc: string;
   skills_title: string;
   skills_description: string;
   experience_title: string;
   experience_present: string;
+  experience_current: string;
   experienceItems: readonly ExperienceItem[];
   info_title: string;
+  info_role: string;
   info_phone: string;
   info_dob: string;
   info_email: string;
@@ -79,7 +91,13 @@ export type HeroTranslations = {
   name: string;
   title: string;
   description: string;
+  badge: string;
+  value: string;
+  cta_work: string;
+  cta_cv: string;
+  cta_contact: string;
   cta: string;
+  location: string;
 };
 
 // Skills section translations
@@ -90,13 +108,22 @@ export type SkillsTranslations = {
   technologies_description: string;
   soft_skills_title: string;
   soft_skills_description: string;
+  familiar_title: string;
+  familiar_description: string;
+  principle_1_title: string;
+  principle_1_desc: string;
+  principle_2_title: string;
+  principle_2_desc: string;
+  principle_3_title: string;
+  principle_3_desc: string;
+  principle_4_title: string;
+  principle_4_desc: string;
   categories: {
     frontend: string;
     backend: string;
     database: string;
     tools: string;
   };
-  [key: string]: any;
 };
 
 // Projects section translations
@@ -107,18 +134,44 @@ export type ProjectsTranslations = {
   personal_title: string;
   personal_description: string;
   view_project: string;
-  [key: string]: any;
+  private_note: string;
+  case_study: string;
+  hide_case_study: string;
+  problem: string;
+  approach: string;
+  result: string;
+  view_all: string;
+  featured_title: string;
+  featured_description: string;
 };
 
 // Achievements section translations
 export type AchievementsTranslations = {
   title: string;
+  subtitle: string;
   categories_all: string;
-  categories_career: string;
+  categories_honor: string;
   categories_award: string;
   categories_certificate: string;
   categories_personal: string;
-  [key: string]: any; // For any other properties
+  categories_career: string;
+};
+
+// Home page translations
+export type HomeTranslations = {
+  featured_title: string;
+  featured_description: string;
+  view_all: string;
+  experience_title: string;
+  experience_description: string;
+  experience_link: string;
+  stack_title: string;
+  stack_description: string;
+  stack_link: string;
+  cta_title: string;
+  cta_description: string;
+  cta_contact: string;
+  cta_email: string;
 };
 
 // Main translation type that combines all namespaces
@@ -130,7 +183,8 @@ export interface TranslationKey {
   skills: SkillsTranslations;
   projects: ProjectsTranslations;
   achievements: AchievementsTranslations;
-  [key: string]: any; // For any other namespaces
+  home: HomeTranslations;
+  [key: string]: unknown;
 }
 
 export type Lang = "en" | "vi";

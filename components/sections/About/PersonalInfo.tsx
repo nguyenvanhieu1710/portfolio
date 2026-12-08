@@ -1,11 +1,12 @@
 "use client";
 import { motion } from "framer-motion";
 import {
-  Phone,
+  Briefcase,
   Calendar,
   Mail,
   Globe,
   MapPin,
+  Phone,
   GraduationCap,
 } from "lucide-react";
 import Link from "next/link";
@@ -25,6 +26,7 @@ export default function PersonalInfo() {
   const { t } = useLang();
 
   const infoItems = [
+    { icon: Briefcase, label: t("about", "info_role"), href: null },
     {
       icon: Phone,
       label: t("about", "info_phone"),
@@ -45,9 +47,9 @@ export default function PersonalInfo() {
   ];
 
   return (
-    <section className="max-w-5xl mx-auto px-6 pb-16">
+    <section className="mx-auto max-w-5xl px-6 pb-16">
       <motion.div
-        className="grid md:grid-cols-2 gap-8"
+        className="grid gap-8 md:grid-cols-2"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
@@ -56,10 +58,10 @@ export default function PersonalInfo() {
         {/* Personal Info Card */}
         <motion.div
           variants={itemVariants}
-          className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm"
+          className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
         >
-          <h3 className="text-lg font-semibold mb-5 flex items-center gap-2 text-indigo-500">
-            <span className="w-1 h-5 bg-indigo-500 rounded-full inline-block" />
+          <h3 className="mb-5 flex items-center gap-2 text-lg font-semibold text-indigo-600 dark:text-indigo-400">
+            <span className="inline-block h-5 w-1 rounded-full bg-indigo-500" />
             {t("about", "info_title")}
           </h3>
           <ul className="space-y-3">
@@ -68,7 +70,7 @@ export default function PersonalInfo() {
                 key={label}
                 className="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-300"
               >
-                <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center">
+                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-900/30">
                   <Icon size={15} className="text-indigo-500" />
                 </span>
                 {href ? (
@@ -80,7 +82,7 @@ export default function PersonalInfo() {
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="hover:text-indigo-500 transition truncate cursor-pointer"
+                    className="cursor-pointer truncate transition hover:text-indigo-500"
                   >
                     {label}
                   </Link>
@@ -95,27 +97,27 @@ export default function PersonalInfo() {
         {/* Education Card */}
         <motion.div
           variants={itemVariants}
-          className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm"
+          className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
         >
-          <h3 className="text-lg font-semibold mb-5 flex items-center gap-2 text-indigo-500">
-            <span className="w-1 h-5 bg-indigo-500 rounded-full inline-block" />
+          <h3 className="mb-5 flex items-center gap-2 text-lg font-semibold text-indigo-600 dark:text-indigo-400">
+            <span className="inline-block h-5 w-1 rounded-full bg-indigo-500" />
             {t("about", "education_title")}
           </h3>
           <div className="flex gap-4">
-            <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center">
+            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-900/30">
               <GraduationCap size={20} className="text-indigo-500" />
             </div>
             <div>
-              <p className="font-semibold text-gray-900 dark:text-gray-100 leading-snug">
+              <p className="font-semibold leading-snug text-gray-900 dark:text-gray-100">
                 {t("about", "education_school")}
               </p>
-              <p className="text-sm text-indigo-400 mt-1">
+              <p className="mt-1 text-sm text-indigo-600 dark:text-indigo-400">
                 {t("about", "education_period")}
               </p>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+              <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
                 {t("about", "education_major")}
               </p>
-              <span className="inline-block mt-2 text-xs font-semibold bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 px-2.5 py-1 rounded-full">
+              <span className="mt-2 inline-block rounded-full bg-indigo-100 px-2.5 py-1 text-xs font-semibold text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-300">
                 {t("about", "education_gpa")}
               </span>
             </div>

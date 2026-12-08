@@ -10,7 +10,17 @@ import {
   Mail,
   Scissors,
   Puzzle,
+  type LucideIcon,
 } from "lucide-react";
+
+export type ProjectCaseStudy = {
+  problem: string;
+  problemVi: string;
+  approach: string;
+  approachVi: string;
+  result: string;
+  resultVi: string;
+};
 
 export type Project = {
   title: string;
@@ -20,12 +30,14 @@ export type Project = {
   bullets: string[];
   bulletsVi: string[];
   tech: string[];
-  icon: any;
+  icon: LucideIcon;
   link?: string;
   company?: string;
   period?: string;
   role?: string;
   roleVi?: string;
+  featured?: boolean;
+  caseStudy?: ProjectCaseStudy;
   type: "work" | "personal";
 };
 
@@ -42,20 +54,33 @@ export const projects: Project[] = [
       "Built the Next.js admin dashboard and NestJS backend for patient, alert, care-ticket, appointment, lab-result, and RBAC modules.",
       "Integrated the AI service for chat/triage and real-time alerts over Socket.IO.",
       "Built the connector pipeline to ingest, normalize, quarantine, and migrate patient and medical-staff data from other healthcare facilities.",
-      "Worked with Prisma/PostgreSQL/Redis, audit logging, and encrypted connector secrets.",
     ],
     bulletsVi: [
       "Xây dựng admin dashboard Next.js và backend NestJS cho các module bệnh nhân, cảnh báo, care ticket, lịch hẹn, lab result và RBAC.",
       "Tích hợp AI service cho chat/phân loại và cảnh báo realtime qua Socket.IO.",
       "Xây dựng pipeline connector để tiếp nhận, chuẩn hóa, quarantine và migration dữ liệu bệnh nhân/nhân viên y tế từ các cơ sở khác.",
-      "Làm việc với Prisma/PostgreSQL/Redis, audit log và mã hóa secret cho connector.",
     ],
-    tech: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "Redis", "Socket.IO", "TypeScript"],
+    tech: ["Next.js", "NestJS", "PostgreSQL", "Redis", "Prisma"],
     icon: HeartPulse,
     company: "AI Academy Joint Stock Company",
     period: "Aug 2026 – Present",
     role: "Full-stack Developer",
     roleVi: "Lập trình viên Full-stack",
+    featured: true,
+    caseStudy: {
+      problem:
+        "Patient and medical-staff records arrived from multiple healthcare facilities in different formats, with no reliable way to reconcile or audit them.",
+      problemVi:
+        "Dữ liệu bệnh nhân và nhân viên y tế đến từ nhiều cơ sở với định dạng khác nhau, không có cách đối chiếu và truy vết đáng tin cậy.",
+      approach:
+        "Built a connector pipeline that normalizes incoming data, quarantines invalid records, maps staff and patient identities, and writes an audit trail. The admin UI exposes import status and errors, while the NestJS API handles validation and persistence.",
+      approachVi:
+        "Xây dựng pipeline connector chuẩn hóa dữ liệu đầu vào, quarantine bản ghi lỗi, ánh xạ danh tính nhân viên/bệnh nhân và ghi audit trail. Admin UI hiển thị trạng thái import và lỗi, còn API NestJS đảm nhận validate và lưu trữ.",
+      result:
+        "A repeatable migration path for facility data, with traceable imports and a single admin workflow for reviewing and resolving data issues.",
+      resultVi:
+        "Một quy trình migration lặp lại được cho dữ liệu cơ sở, import có thể truy vết và một luồng admin thống nhất để rà soát và xử lý lỗi dữ liệu.",
+    },
     type: "work",
   },
   {
@@ -127,6 +152,21 @@ export const projects: Project[] = [
     period: "Nov 2025 – Present",
     role: "Full-stack Developer",
     roleVi: "Lập trình viên Full-stack",
+    featured: true,
+    caseStudy: {
+      problem:
+        "Production teams tracked progress on paper and in spreadsheets, so status was stale and department handoffs were unclear.",
+      problemVi:
+        "Các bộ phận sản xuất theo dõi tiến độ trên giấy và Excel, khiến trạng thái bị cũ và việc bàn giao giữa các bộ phận thiếu rõ ràng.",
+      approach:
+        "Built a real-time tracking system with department-scoped roles, live status updates over WebSocket, and a NestJS/PostgreSQL backend.",
+      approachVi:
+        "Xây dựng hệ thống theo dõi realtime với phân quyền theo bộ phận, cập nhật trạng thái trực tiếp qua WebSocket và backend NestJS/PostgreSQL.",
+      result:
+        "Managers see current production status without chasing updates, and each department only sees the data it needs.",
+      resultVi:
+        "Quản lý thấy trạng thái sản xuất hiện tại mà không cần hỏi lại, và mỗi bộ phận chỉ thấy dữ liệu mình cần.",
+    },
     type: "work",
   },
   {
@@ -152,6 +192,7 @@ export const projects: Project[] = [
     period: "Nov 2025 – Present",
     role: "Full-stack Developer",
     roleVi: "Lập trình viên Full-stack",
+    featured: true,
     type: "work",
   },
 
@@ -285,7 +326,7 @@ export const projects: Project[] = [
     ],
     tech: ["Next.js", "TailwindCSS", "Framer Motion", "TypeScript"],
     icon: Globe,
-    link: "https://nvhieu.vercel.app",
+    link: "https://nvhieu.id.vn",
     type: "personal",
   },
 ];

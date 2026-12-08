@@ -1,5 +1,6 @@
 const achievements = {
   title: "My Achievements",
+  subtitle: "Academic honors, certifications, and career milestones.",
   categories_all: "All",
   categories_honor: "Honor",
   categories_award: "Award",

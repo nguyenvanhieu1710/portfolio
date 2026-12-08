@@ -1,11 +1,22 @@
 "use client";
 import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { Building2, Calendar } from "lucide-react";
+import { Building2, Calendar, ChevronDown } from "lucide-react";
 import type { Project } from "@/data/projects";
+import { cn } from "@/lib/utils";
 
-type Props = Project & { lang: string; viewLabel: string };
+export type ProjectCardLabels = {
+  view: string;
+  privateNote: string;
+  caseStudy: string;
+  hideCaseStudy: string;
+  problem: string;
+  approach: string;
+  result: string;
+};
+
+type Props = Project & { lang: string; labels: ProjectCardLabels };
 
 export default function ProjectCard({
   title,
@@ -21,8 +32,10 @@ export default function ProjectCard({
   period,
   role,
   roleVi,
+  caseStudy: caseStudyData,
+  type,
   lang,
-  viewLabel,
+  labels,
 }: Props) {
   const displayTitle = lang === "vi" ? titleVi : title;
   const displayDesc = lang === "vi" ? descriptionVi : description;
@@ -30,29 +43,21 @@ export default function ProjectCard({
   const displayRole = lang === "vi" ? roleVi : role;
 
   const cardRef = useRef<HTMLDivElement>(null);
-
-  // Spotlight position
+  const [showCaseStudy, setShowCaseStudy] = useState(false);
   const [spotlight, setSpotlight] = useState({ x: 0, y: 0, visible: false });
 
-  // Tilt values
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [8, -8]), {
-    stiffness: 300,
-    damping: 30,
-  });
-  const rotateY = useSpring(useTransform(rawX, [-0.5, 0.5], [-8, 8]), {
-    stiffness: 300,
-    damping: 30,
-  });
+  const caseStudy = caseStudyData
+    ? {
+        problem: lang === "vi" ? caseStudyData.problemVi : caseStudyData.problem,
+        approach:
+          lang === "vi" ? caseStudyData.approachVi : caseStudyData.approach,
+        result: lang === "vi" ? caseStudyData.resultVi : caseStudyData.result,
+      }
+    : null;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    rawX.set(x - 0.5);
-    rawY.set(y - 0.5);
     setSpotlight({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
@@ -60,24 +65,14 @@ export default function ProjectCard({
     });
   };
 
-  const handleMouseLeave = () => {
-    rawX.set(0);
-    rawY.set(0);
-    setSpotlight((s) => ({ ...s, visible: false }));
-  };
-
   return (
-    <motion.div
+    <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: "preserve-3d",
-        perspective: 800,
-      }}
-      className="relative bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-indigo-500/20 hover:border-indigo-200 dark:hover:border-indigo-800 overflow-hidden group flex flex-col gap-4 transition-[border-color,box-shadow] h-full cursor-default"
+      onMouseLeave={() =>
+        setSpotlight((current) => ({ ...current, visible: false }))
+      }
+      className="relative flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-500/10 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-indigo-700"
     >
       {/* Spotlight */}
       <div
@@ -85,28 +80,22 @@ export default function ProjectCard({
         style={{
           opacity: spotlight.visible ? 1 : 0,
           background: spotlight.visible
-            ? `radial-gradient(300px circle at ${spotlight.x}px ${spotlight.y}px, rgba(99,102,241,0.12), transparent 70%)`
+            ? `radial-gradient(300px circle at ${spotlight.x}px ${spotlight.y}px, rgba(99,102,241,0.10), transparent 70%)`
             : "none",
         }}
       />
 
-      {/* Gradient overlay on hover */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/5 via-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-all duration-300" />
-
       {/* Title + icon */}
-      <div
-        className="flex items-start gap-3"
-        style={{ transform: "translateZ(20px)" }}
-      >
-        <div className="flex-shrink-0 mt-0.5 w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-500">
+      <div className="relative flex items-start gap-3">
+        <div className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-500 dark:bg-indigo-900/30">
           <Icon size={20} />
         </div>
         <div>
-          <h3 className="font-semibold text-base leading-snug text-gray-900 dark:text-gray-100">
+          <h3 className="text-base font-semibold leading-snug text-gray-900 dark:text-gray-100">
             {displayTitle}
           </h3>
           {displayRole && (
-            <p className="text-xs text-indigo-500 dark:text-indigo-400 mt-0.5 font-medium">
+            <p className="mt-0.5 text-xs font-medium text-indigo-600 dark:text-indigo-400">
               {displayRole}
             </p>
           )}
@@ -115,7 +104,7 @@ export default function ProjectCard({
 
       {/* Company + period */}
       {(company || period) && (
-        <div className="flex flex-wrap gap-3 text-xs text-gray-500 dark:text-gray-400">
+        <div className="relative flex flex-wrap gap-3 text-xs text-gray-500 dark:text-gray-400">
           {company && (
             <span className="flex items-center gap-1">
               <Building2 size={12} />
@@ -132,48 +121,104 @@ export default function ProjectCard({
       )}
 
       {/* Description */}
-      <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+      <p className="relative text-sm leading-relaxed text-gray-600 dark:text-gray-400">
         {displayDesc}
       </p>
 
       {/* Bullets */}
       {displayBullets.length > 0 && (
-        <ul className="space-y-1.5">
-          {displayBullets.map((b, i) => (
+        <ul className="relative space-y-1.5">
+          {displayBullets.map((bullet, index) => (
             <li
-              key={i}
+              key={index}
               className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400"
             >
-              <span className="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-indigo-400" />
-              {b}
+              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-indigo-400" />
+              {bullet}
             </li>
           ))}
         </ul>
       )}
 
-      {/* Tech tags */}
-      <div className="flex flex-wrap gap-2 mt-auto">
-        {tech.map((t) => (
-          <span
-            key={t}
-            className="px-2.5 py-0.5 text-xs rounded-full bg-indigo-50 dark:bg-gray-800 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-gray-700"
+      {/* Case study */}
+      {caseStudy && (
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setShowCaseStudy((current) => !current)}
+            aria-expanded={showCaseStudy}
+            className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-indigo-600 transition hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
-            {t}
+            {showCaseStudy ? labels.hideCaseStudy : labels.caseStudy}
+            <ChevronDown
+              size={14}
+              className={cn(
+                "transition-transform",
+                showCaseStudy && "rotate-180"
+              )}
+            />
+          </button>
+
+          <AnimatePresence initial={false}>
+            {showCaseStudy && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="overflow-hidden"
+              >
+                <div className="mt-3 space-y-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-800/50">
+                  {[
+                    { label: labels.problem, text: caseStudy.problem },
+                    { label: labels.approach, text: caseStudy.approach },
+                    { label: labels.result, text: caseStudy.result },
+                  ].map((section) => (
+                    <div key={section.label}>
+                      <p className="text-[10px] font-semibold uppercase tracking-wide text-indigo-500 dark:text-indigo-400">
+                        {section.label}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+                        {section.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
+
+      {/* Tech tags */}
+      <div className="relative mt-auto flex flex-wrap gap-2">
+        {tech.map((tag) => (
+          <span
+            key={tag}
+            className="rounded-full border border-indigo-100 bg-indigo-50 px-2.5 py-0.5 text-xs text-indigo-600 dark:border-gray-700 dark:bg-gray-800 dark:text-indigo-300"
+          >
+            {tag}
           </span>
         ))}
       </div>
 
-      {/* Link */}
-      {link && (
+      {/* Link / private note */}
+      {link ? (
         <Link
           href={link}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition font-medium cursor-pointer w-fit"
+          className="relative w-fit cursor-pointer text-sm font-medium text-indigo-500 transition hover:text-indigo-600 dark:hover:text-indigo-400"
         >
-          {viewLabel}
+          {labels.view}
         </Link>
+      ) : (
+        type === "work" && (
+          <p className="relative text-xs text-gray-500 dark:text-gray-400">
+            {labels.privateNote}
+          </p>
+        )
       )}
-    </motion.div>
+    </div>
   );
 }

@@ -2,23 +2,28 @@ import type { Metadata } from "next";
 import ContactPageClient from "./ContactPageClient";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact — Full-stack Developer",
   description:
-    "Get in touch with Nguyen Van Hieu — send a message or connect via GitHub, LinkedIn, or Email.",
+    "Get in touch with Nguyen Van Hieu — send a message or connect via GitHub, LinkedIn, or email.",
   keywords: [
     "contact",
-    "hire developer",
+    "hire full-stack developer",
     "get in touch",
     "Nguyen Van Hieu",
-    "fullstack developer Vietnam",
+    "full-stack developer Vietnam",
   ],
   openGraph: {
-    title: "Contact | Nguyen Van Hieu",
+    title: "Contact — Full-stack Developer | Nguyen Van Hieu",
     description:
-      "Get in touch with Nguyen Van Hieu — send a message or connect via GitHub, LinkedIn, or Email.",
+      "Get in touch with Nguyen Van Hieu — send a message or connect via GitHub, LinkedIn, or email.",
     url: "/contact",
     images: [
-      { url: "/avatar.jpg", width: 400, height: 400, alt: "Nguyen Van Hieu" },
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Nguyen Van Hieu — Full-stack Developer",
+      },
     ],
   },
   alternates: {

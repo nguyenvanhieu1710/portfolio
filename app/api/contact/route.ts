@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
           <p style="font-weight: bold; color: #374151; margin-bottom: 8px;">Message</p>
           <p style="color: #111827; white-space: pre-wrap; line-height: 1.6;">${message}</p>
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 16px 0;" />
-          <p style="font-size: 12px; color: #9ca3af;">Sent from <a href="https://nvhieu.vercel.app/contact" style="color: #6366f1;">nvhieu.vercel.app</a></p>
+          <p style="font-size: 12px; color: #9ca3af;">Sent from <a href="https://nvhieu.id.vn/contact" style="color: #6366f1;">nvhieu.id.vn</a></p>
         </div>
       `,
     });

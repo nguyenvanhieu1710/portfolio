@@ -1,7 +1,7 @@
 const contact = {
   title: "Get in Touch",
-  subtitle: "Leave me a message or connect with me on the platforms below ✨",
-
+  subtitle:
+    "Have a product to build or a role to fill? Send a message — I usually reply within 24 hours.",
   form_name: "Your Name",
   form_email: "Your Email",
   form_message: "Your Message",
@@ -11,6 +11,16 @@ const contact = {
   form_error:
     "There was an error sending your message. Please try again later.",
   socialMedia: "Find me on social media",
+  info_title: "Contact details",
+  info_description: "Prefer email or a direct message? Use any of the channels below.",
+  email_label: "Email",
+  location_label: "Location",
+  location_value: "Hung Yen, Vietnam (GMT+7)",
+  response_label: "Response time",
+  response_value: "Within 24 hours",
+  copy_email: "Copy email",
+  copied: "Copied",
+  direct_title: "Direct links",
 } as const;
 
 export default contact;
