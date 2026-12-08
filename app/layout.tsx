@@ -6,8 +6,7 @@ import Navbar from "@/components/layout/Header/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
 import LanguageInitializer from "./_providers/LanguageInitializer";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://nvhieu.id.vn";
+const siteUrl = "https://nvhieu.id.vn";
 
 const description =
   "Full-stack developer at AI Academy building healthcare and AI products with Next.js, NestJS, PostgreSQL, and Redis.";
