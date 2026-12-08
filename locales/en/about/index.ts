@@ -55,11 +55,11 @@ const about = {
     },
     {
       year: "2022 - 2026",
-      title: "B.Sc. in Software Engineering",
+      title: "B.Eng. in Software Engineering",
       place: "Hung Yen University of Technology and Education",
       type: "education" as const,
       description:
-        "Graduated in Software Engineering with a 3.3 / 4.0 GPA. Focused on full-stack development, UI/UX design, and system architecture.",
+        "Graduated with a B.Eng. in Software Engineering and a 3.3 / 4.0 GPA. Focused on full-stack development, UI/UX design, and system architecture.",
     },
   ],
 } as const;

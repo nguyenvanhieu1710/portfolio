@@ -223,7 +223,7 @@ export default function CvPage() {
           </h2>
           <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3">
             <h3 className="text-sm font-semibold">
-              B.Sc. in Software Engineering
+              B.Eng. in Software Engineering
             </h3>
             <span className="text-xs text-gray-500 dark:text-gray-400 print:text-gray-600">
               2022 – 2026

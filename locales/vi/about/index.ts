@@ -55,11 +55,11 @@ const about = {
     },
     {
       year: "2022 - 2026",
-      title: "Cử nhân Công nghệ phần mềm",
+      title: "Kỹ sư Công nghệ phần mềm",
       place: "Trường Đại học Sư phạm Kỹ thuật Hưng Yên",
       type: "education" as const,
       description:
-        "Tốt nghiệp chuyên ngành Công nghệ phần mềm, GPA 3.3 / 4.0. Tập trung vào lập trình full-stack, thiết kế UI/UX và kiến trúc hệ thống.",
+        "Tốt nghiệp kỹ sư chuyên ngành Công nghệ phần mềm, GPA 3.3 / 4.0. Tập trung vào lập trình full-stack, thiết kế UI/UX và kiến trúc hệ thống.",
     },
   ],
 } as const;
