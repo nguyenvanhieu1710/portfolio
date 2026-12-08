@@ -6,6 +6,7 @@ import {
   Tractor,
   Factory,
   GraduationCap,
+  HeartPulse,
   Mail,
   Scissors,
   Puzzle,
@@ -30,6 +31,33 @@ export type Project = {
 
 export const projects: Project[] = [
   // ── Work Experience ──
+  {
+    title: "SETA Longevity – Healthcare Platform",
+    titleVi: "SETA Longevity – Nền tảng Chăm sóc Sức khỏe",
+    description:
+      "Healthcare platform for patient management, clinical alerts, care coordination, and AI-assisted triage, with a Next.js admin dashboard and NestJS backend.",
+    descriptionVi:
+      "Nền tảng chăm sóc sức khỏe quản lý bệnh nhân, cảnh báo lâm sàng, điều phối chăm sóc và AI hỗ trợ phân loại, với admin dashboard Next.js và backend NestJS.",
+    bullets: [
+      "Built the Next.js admin dashboard and NestJS backend for patient, alert, care-ticket, appointment, lab-result, and RBAC modules.",
+      "Integrated the AI service for chat/triage and real-time alerts over Socket.IO.",
+      "Built the connector pipeline to ingest, normalize, quarantine, and migrate patient and medical-staff data from other healthcare facilities.",
+      "Worked with Prisma/PostgreSQL/Redis, audit logging, and encrypted connector secrets.",
+    ],
+    bulletsVi: [
+      "Xây dựng admin dashboard Next.js và backend NestJS cho các module bệnh nhân, cảnh báo, care ticket, lịch hẹn, lab result và RBAC.",
+      "Tích hợp AI service cho chat/phân loại và cảnh báo realtime qua Socket.IO.",
+      "Xây dựng pipeline connector để tiếp nhận, chuẩn hóa, quarantine và migration dữ liệu bệnh nhân/nhân viên y tế từ các cơ sở khác.",
+      "Làm việc với Prisma/PostgreSQL/Redis, audit log và mã hóa secret cho connector.",
+    ],
+    tech: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "Redis", "Socket.IO", "TypeScript"],
+    icon: HeartPulse,
+    company: "AI Academy Joint Stock Company",
+    period: "Aug 2026 – Present",
+    role: "Full-stack Developer",
+    roleVi: "Lập trình viên Full-stack",
+    type: "work",
+  },
   {
     title: "Job Crawler System",
     titleVi: "Hệ thống Thu thập Dữ liệu Việc làm",
@@ -74,8 +102,8 @@ export const projects: Project[] = [
     icon: Tractor,
     company: "AI Academy Joint Stock Company",
     period: "Nov 2025 – Present",
-    role: "Full-stack Developer Intern",
-    roleVi: "Thực tập sinh Full-stack Developer",
+    role: "Full-stack Developer",
+    roleVi: "Lập trình viên Full-stack",
     type: "work",
   },
   {
@@ -97,8 +125,8 @@ export const projects: Project[] = [
     icon: Factory,
     company: "AI Academy Joint Stock Company",
     period: "Nov 2025 – Present",
-    role: "Full-stack Developer Intern",
-    roleVi: "Thực tập sinh Full-stack Developer",
+    role: "Full-stack Developer",
+    roleVi: "Lập trình viên Full-stack",
     type: "work",
   },
   {
@@ -122,8 +150,8 @@ export const projects: Project[] = [
     icon: LayoutDashboard,
     company: "AI Academy Joint Stock Company",
     period: "Nov 2025 – Present",
-    role: "Full-stack Developer Intern",
-    roleVi: "Thực tập sinh Full-stack Developer",
+    role: "Full-stack Developer",
+    roleVi: "Lập trình viên Full-stack",
     type: "work",
   },
 

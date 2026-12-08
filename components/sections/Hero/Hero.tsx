@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import GradientText from "../../shared/GradientText";
@@ -17,16 +18,19 @@ export default function Hero() {
       <ParticleBackground />
 
       <motion.div
-        className="relative w-36 h-36 rounded-full mx-auto mb-8 group"
+        className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-60 md:h-60 rounded-full mx-auto mb-10 group shadow-[0_0_60px_-15px_rgba(99,102,241,0.55)]"
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.3, type: "spring" }}
       >
         <div className="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 p-0.5">
           <div className="relative h-full w-full rounded-full overflow-hidden bg-white dark:bg-gray-900 p-0.5">
-            <img
+            <Image
               src="/avatar.jpg"
-              alt="Avatar"
+              alt="Nguyen Van Hieu"
+              fill
+              priority
+              sizes="(max-width: 640px) 192px, (max-width: 768px) 224px, 240px"
               className="h-full w-full rounded-full object-cover"
             />
           </div>

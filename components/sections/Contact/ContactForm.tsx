@@ -129,7 +129,7 @@ export default function ContactForm() {
             {t("contact", "form_sending")}
           </>
         ) : (
-          <>{t("contact", "form_submit")} ✉️</>
+          <>{t("contact", "form_submit")}</>
         )}
       </motion.button>
     </motion.form>

@@ -20,24 +20,32 @@ const about = {
   education_title: "Education",
   education_school: "Hung Yen University of Technology and Education",
   education_period: "Sep 2022 – Jul 2026",
-  education_major: "Major: Web Technology",
+  education_major: "Major: Software Engineering",
   education_gpa: "GPA: 3.3 / 4.0",
   experienceItems: [
     {
-      year: "2022 - {{present}}",
-      title: "Web Technology Student",
+      year: "Nov 2025 - {{present}}",
+      title: "Full-stack Developer",
+      place: "AI Academy Joint Stock Company · Hung Yen",
+      type: "work" as const,
+      description:
+        "Building the Next.js admin frontend and NestJS/Prisma/PostgreSQL/Redis backend for SETA Longevity. Connecting, normalizing, and migrating patient and medical-staff data from other healthcare facilities.",
+    },
+    {
+      year: "Sep 2025 - Nov 2025",
+      title: "Frontend Developer Intern",
+      place: "Xepo Technology Joint Stock Company",
+      type: "work" as const,
+      description:
+        "Built job-data crawling modules, supported technical documentation, and joined internal planning discussions.",
+    },
+    {
+      year: "2022 - 2026",
+      title: "B.Sc. in Software Engineering",
       place: "Hung Yen University of Technology and Education",
       type: "education" as const,
       description:
-        "Studying Web Technology with a focus on fullstack development, UI/UX design, and system architecture. GPA: 3.3 / 4.0.",
-    },
-    {
-      year: "2021 - {{present}}",
-      title: "Fullstack Developer",
-      place: "Freelance / Remote",
-      type: "work" as const,
-      description:
-        "Developing web applications using Next.js, NestJS, and PostgreSQL. Focused on UI/UX optimization and system performance.",
+        "Graduated in Software Engineering with a 3.3 / 4.0 GPA. Focused on fullstack development, UI/UX design, and system architecture.",
     },
   ],
 } as const;

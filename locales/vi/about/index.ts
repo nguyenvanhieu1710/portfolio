@@ -20,24 +20,32 @@ const about = {
   education_title: "Học Vấn",
   education_school: "Đại học Sư phạm Kỹ thuật Hưng Yên",
   education_period: "Tháng 9/2022 – Tháng 7/2026",
-  education_major: "Chuyên ngành: Công nghệ Web",
+  education_major: "Chuyên ngành: Công nghệ phần mềm",
   education_gpa: "GPA: 3.3 / 4.0",
   experienceItems: [
     {
-      year: "2022 - {{present}}",
-      title: "Sinh viên Công nghệ Web",
-      place: "Đại học Sư phạm Kỹ thuật Hưng Yên",
-      type: "education" as const,
-      description:
-        "Học chuyên ngành Công nghệ Web, tập trung vào lập trình fullstack, thiết kế UI/UX và kiến trúc hệ thống. GPA: 3.3 / 4.0.",
-    },
-    {
-      year: "2021 - {{present}}",
-      title: "Lập trình viên Fullstack",
-      place: "Freelance / Từ xa",
+      year: "11/2025 - {{present}}",
+      title: "Lập trình viên Full-stack",
+      place: "Công ty cổ phần Viện Trí tuệ Nhân tạo (AI Academy) · Hưng Yên",
       type: "work" as const,
       description:
-        "Phát triển ứng dụng web sử dụng Next.js, NestJS và PostgreSQL. Tập trung vào tối ưu hóa UI/UX và hiệu suất hệ thống.",
+        "Phát triển frontend admin (Next.js) và backend (NestJS/Prisma/PostgreSQL/Redis) cho SETA Longevity. Xử lý kết nối, chuẩn hóa và migration dữ liệu bệnh nhân/nhân viên y tế từ các cơ sở y tế.",
+    },
+    {
+      year: "09/2025 - 11/2025",
+      title: "Thực tập sinh Frontend Developer",
+      place: "Công ty cổ phần Công nghệ Xepo",
+      type: "work" as const,
+      description:
+        "Xây dựng module thu thập dữ liệu việc làm, hỗ trợ viết tài liệu kỹ thuật và tham gia thảo luận nội bộ.",
+    },
+    {
+      year: "2022 - 2026",
+      title: "Cử nhân Công nghệ phần mềm",
+      place: "Trường Đại học Sư phạm Kỹ thuật Hưng Yên",
+      type: "education" as const,
+      description:
+        "Tốt nghiệp chuyên ngành Công nghệ phần mềm, GPA 3.3 / 4.0. Tập trung vào lập trình fullstack, thiết kế UI/UX và kiến trúc hệ thống.",
     },
   ],
 } as const;
